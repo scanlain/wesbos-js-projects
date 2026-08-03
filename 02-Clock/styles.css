@@ -1,0 +1,170 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #1b1f2b 0%, #0e1116 70%);
+  font-family: system-ui, sans-serif;
+}
+
+.clock {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,0.06), transparent 45%),
+    radial-gradient(circle at 65% 75%, rgba(0,0,0,0.35), transparent 55%),
+    #171b24;
+  box-shadow:
+    0 0 0 2px #3a3120,
+    0 0 0 6px #191d26,
+    0 25px 60px rgba(0,0,0,0.55),
+    inset 0 0 25px rgba(0,0,0,0.6);
+}
+
+/* thin brass rim glow */
+.clock::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  padding: 1px;
+  background: linear-gradient(135deg, #c9a66b, #6b5636 60%, #c9a66b);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.ticks { position: absolute; inset: 0; }
+
+.tick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 10px;
+  background: #7d6a45;
+  transform-origin: 50% 160px;
+}
+
+.tick--12, .tick--3, .tick--6, .tick--9 {
+  width: 3px;
+  height: 16px;
+  background: #d8b978;
+}
+
+.ticks .tick:nth-child(n) { transform: translate(-50%, -160px) rotate(calc((var(--i, 0)) * 1deg)); }
+
+.ticks .tick:nth-child(1)  { transform: translate(-50%, -160px) rotate(0deg); }
+.ticks .tick:nth-child(2)  { transform: translate(-50%, -160px) rotate(90deg); }
+.ticks .tick:nth-child(3)  { transform: translate(-50%, -160px) rotate(180deg); }
+.ticks .tick:nth-child(4)  { transform: translate(-50%, -160px) rotate(270deg); }
+.ticks .tick:nth-child(5)  { transform: translate(-50%, -160px) rotate(30deg); }
+.ticks .tick:nth-child(6)  { transform: translate(-50%, -160px) rotate(60deg); }
+.ticks .tick:nth-child(7)  { transform: translate(-50%, -160px) rotate(120deg); }
+.ticks .tick:nth-child(8)  { transform: translate(-50%, -160px) rotate(150deg); }
+.ticks .tick:nth-child(9)  { transform: translate(-50%, -160px) rotate(210deg); }
+.ticks .tick:nth-child(10) { transform: translate(-50%, -160px) rotate(240deg); }
+.ticks .tick:nth-child(11) { transform: translate(-50%, -160px) rotate(300deg); }
+.ticks .tick:nth-child(12) { transform: translate(-50%, -160px) rotate(330deg); }
+
+.hand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 4px;
+  background: #ede7da;
+}
+
+.hand--hour {
+  width: 6px;
+  height: 80px;
+  margin: -80px 0 0 -3px;
+  background: linear-gradient(180deg, #f2efe9, #cfc7b3);
+  transform: rotate(0deg); /* 12h */
+}
+
+.hand--minute {
+  width: 4px;
+  height: 115px;
+  margin: -115px 0 0 -2px;
+  background: linear-gradient(180deg, #f2efe9, #cfc7b3);
+  animation: spin 3600s linear infinite; /* 60min */
+}
+
+.hand--second {
+  width: 2px;
+  height: 110px;
+  margin: -110px 0 0 -1px;
+  background: #c9975a;
+  border-radius: 2px;
+  animation: spin 60s linear infinite; /* 60s */
+}
+
+.hand--second::after {
+  content: "";
+  position: absolute;
+  bottom: -22px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9975a;
+}
+
+.hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e8c98a, #8a6a34);
+  box-shadow: 0 0 0 3px #171b24;
+}
+
+.numbers {
+    position: absolute;
+    inset: 0;
+  }
+  
+  .num {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: #d8b978;
+    letter-spacing: 0.5px;
+  }
+  
+  .num--1  { transform: rotate(30deg)  translate(0, -128px) rotate(-30deg); }
+  .num--2  { transform: rotate(60deg)  translate(0, -128px) rotate(-60deg); }
+  .num--3  { transform: rotate(90deg)  translate(0, -128px) rotate(-90deg); }
+  .num--4  { transform: rotate(120deg) translate(0, -128px) rotate(-120deg); }
+  .num--5  { transform: rotate(150deg) translate(0, -128px) rotate(-150deg); }
+  .num--6  { transform: rotate(180deg) translate(0, -128px) rotate(-180deg); }
+  .num--7  { transform: rotate(210deg) translate(0, -128px) rotate(-210deg); }
+  .num--8  { transform: rotate(240deg) translate(0, -128px) rotate(-240deg); }
+  .num--9  { transform: rotate(270deg) translate(0, -128px) rotate(-270deg); }
+  .num--10 { transform: rotate(300deg) translate(0, -128px) rotate(-300deg); }
+  .num--11 { transform: rotate(330deg) translate(0, -128px) rotate(-330deg); }
+  .num--12 { transform: rotate(0deg)   translate(0, -128px) rotate(0deg); }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

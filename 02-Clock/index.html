@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Analog Clock</title>
+  </head>
+  <body>
+    <div class="clock">
+      <div class="ticks">
+        <div class="tick tick--12"></div>
+        <div class="tick tick--3"></div>
+        <div class="tick tick--6"></div>
+        <div class="tick tick--9"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+        <div class="tick"></div>
+      </div>
+
+      <div class="numbers">
+        <span class="num num--1">1</span>
+        <span class="num num--2">2</span>
+        <span class="num num--3">3</span>
+        <span class="num num--4">4</span>
+        <span class="num num--5">5</span>
+        <span class="num num--6">6</span>
+        <span class="num num--7">7</span>
+        <span class="num num--8">8</span>
+        <span class="num num--9">9</span>
+        <span class="num num--10">10</span>
+        <span class="num num--11">11</span>
+        <span class="num num--12">12</span>
+      </div>
+
+      <div class="hand hand--hour"></div>
+      <div class="hand hand--minute"></div>
+      <div class="hand hand--second"></div>
+
+      <div class="hub"></div>
+    </div>
+  </body>
+
+  <script>
+    let secondHand = document.querySelector(".hand--second");
+    let minuteHand = document.querySelector(".hand--minute");
+    let hourHand = document.querySelector(".hand--hour");
+
+    function tick() {
+      const now = new Date();
+
+      const secondsDegree = (now.getSeconds() / 60) * 360;
+      secondHand.style.transform = `rotate(${secondsDegree}deg)`;
+
+      const minutesDegree = now.getMinutes() * 6;
+      minuteHand.style.transform = `rotate(${minutesDegree}deg)`;
+
+      const hoursDegree = (now.getHours() % 12) * 30 + now.getMinutes() * 0.5;
+      hourHand.style.transform = `rotate(${hoursDegree}deg)`;
+    }
+
+    setInterval(tick, 1000);
+  </script>
+</html>
